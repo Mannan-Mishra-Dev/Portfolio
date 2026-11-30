@@ -44,21 +44,6 @@ The site presents profile details, technical capabilities, education and trainin
 └── README.md        This file
 ```
 
-## Running Locally
-
-No build step is needed.
-
-1. Clone or download the repository.
-2. Open `index.html` in a modern browser.
-
-For the most reliable behaviour, serve the folder with a local server:
-
-```bash
-cd portfolio
-python -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
 
 An internet connection is required the first time you load the page, because Tailwind, Google Fonts, and Three.js are loaded from CDNs.
 ## Notes
