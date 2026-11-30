@@ -39,10 +39,8 @@ The site presents profile details, technical capabilities, education and trainin
 ```
 .
 ├── index.html       Page markup and all section content
-├── styles.css       Theme variables (light and dark), base styles, responsive tweaks
-├── animations.css   Hero entrance, scroll reveal, progress bar, reduced-motion rules
-├── script.js        Theme init and toggle, 3D cube scene, mobile drawer, back-to-top
-├── reveal.js        Scroll reveal, hero stagger, and scroll progress logic
+├── styles.css       Theme variables (light and dark), base styles, responsive tweaks, Hero entrance, scroll reveal, progress bar, reduced-motion rules
+├── script.js        Theme init and toggle, 3D cube scene, mobile drawer, back-to-top Scroll reveal, hero stagger and scroll progress 
 └── README.md        This file
 ```
 
@@ -63,16 +61,6 @@ python -m http.server 8000
 Then visit `http://localhost:8000`.
 
 An internet connection is required the first time you load the page, because Tailwind, Google Fonts, and Three.js are loaded from CDNs.
-
-## Customising
-
-- **Content:** Edit `index.html`. Each section is marked with a numbered comment and an `id` used by the navigation links.
-- **Colours:** Edit the `--bg-*`, `--text-*`, and `--accent-*` variables in `styles.css`. Light and dark values are defined under `:root[data-theme="light"]` and `:root[data-theme="dark"]`.
-- **Cube colours:** The sticker palette is the `COLORS` object in `script.js`.
-- **Cube solve sequence:** The `SOLVE_STEPS` array in `script.js` controls the moves and their order.
-- **Animation timing:** Durations and easing live in `animations.css`. Stagger delays are set in `reveal.js`, where the hero delay is 110 ms per item and reveal delays cap at 420 ms.
-- **Turning off an animation:** Remove the matching `<script>` or `<link>` tag in `index.html`. The page still works without them.
-
 ## Notes
 
 - The Tailwind Play CDN is intended for development and prototyping. For production, compile Tailwind into a static stylesheet.
