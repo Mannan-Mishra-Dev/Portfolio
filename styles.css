@@ -1,0 +1,133 @@
+
+    :root[data-theme="light"] {
+      --bg-primary: #F7F8FA;
+      --bg-secondary: #EEF1F5;
+      --bg-surface: #FFFFFF;
+      --bg-surface-elevated: #F8FAFC;
+      --text-primary: #17202B;
+      --text-secondary: #64748B;
+      --text-muted: #94A3B8;
+      --accent-primary: #2563EB;
+      --accent-secondary: #0891B2;
+      --accent-highlight: #38BDF8;
+      --accent-surface: rgba(37, 99, 235, 0.08);
+      --border-color: #E2E8F0;
+      --border-subtle: #EDF2F7;
+      --nav-glass: rgba(247, 248, 250, 0.88);
+      --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --inner-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --status-dot: #10B981;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-primary: #0f131c;
+      --bg-secondary: #181c24;
+      --bg-surface: #1c2028;
+      --bg-surface-elevated: #262a33;
+      --text-primary: #dfe2ee;
+      --text-secondary: #bdc8d1;
+      --text-muted: #87929a;
+      --accent-primary: #8ed5ff;
+      --accent-secondary: #38bdf8;
+      --accent-highlight: #4cd7f6;
+      --accent-surface: rgba(56, 189, 248, 0.12);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.04);
+      --nav-glass: rgba(15, 19, 28, 0.88);
+      --card-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.45);
+      --inner-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --status-dot: #34D399;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.15s ease;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .glass-nav {
+      background: var(--nav-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-color: var(--border-color);
+      box-shadow: var(--inner-shadow);
+    }
+
+    .theme-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow), var(--inner-shadow);
+    }
+
+    .theme-card-subtle {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .theme-chip {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .accent-pill {
+      background-color: var(--accent-surface);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    .pt-safe {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .bg-grid-subtle {
+      background-size: 28px 28px;
+      background-image: 
+        linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 9999px;
+    }
+  
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  header nav { gap: 0; font-size: clamp(0.68rem, 0.82vw, 0.875rem); }
+  header nav a { padding-left: clamp(0.3rem, 0.55vw, 0.75rem); padding-right: clamp(0.3rem, 0.55vw, 0.75rem); white-space: nowrap; }
+  header > div { gap: clamp(0.5rem, 1vw, 1rem); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(1.5rem, 3vw, 3rem); }
+  #hero > div:first-child, #hero > div:last-child { grid-column: auto; min-width: 0; }
+}
+
+.filled-symbol { font-variation-settings: 'FILL' 1; }
+
+:root[data-theme="light"] .bg-grid-subtle { opacity: 0; }
+
+:root[data-theme="light"] .cube-scene { opacity: 0.72; filter: brightness(1.12) saturate(1.2); }
+

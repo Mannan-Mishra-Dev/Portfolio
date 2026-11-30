@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Mannan Mishra | Developer Portfolio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="styles.css"/>
+<script src="script.js"></script>
+
+</head>
+<body class="antialiased min-h-screen relative selection:bg-blue-500/20 selection:text-blue-400 overflow-x-hidden">
+<!-- Architectural Background Texture -->
+<div class="fixed inset-0 bg-grid-subtle pointer-events-none opacity-40 z-0"></div>
+<!-- 3D Rubik's Cube Solving Background Scene (Centered & Subtle) -->
+<!-- STITCH_THREEJS_START:ANIMATION_14 class="fixed inset-0 w-full h-full pointer-events-none -z-10 bg-transparent flex items-center justify-center opacity-30" -->
+<div class="cube-scene fixed inset-0 h-screen h-[100dvh] w-full pointer-events-none -z-10 bg-transparent flex items-center justify-center opacity-30">
+
+<div id="threejs-container-ANIMATION_14" class="absolute inset-0 h-screen h-[100dvh] w-full"></div>
+
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_14 -->
+<!-- =====================================================================
+       TOP APP BAR / HEADER (Responsive Desktop Nav & Mobile Drawer Trigger)
+       ===================================================================== -->
+<header class="fixed top-0 inset-x-0 z-40 pt-safe glass-nav border-b">
+<div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+<!-- Monogram and Identity -->
+<a class="flex items-center gap-2.5 group" href="#hero">
+<div class="w-9 h-9 rounded-lg flex items-center justify-center font-mono font-bold text-sm bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--accent-primary)] group-hover:border-[var(--accent-primary)] transition-all">
+        MM
+      </div>
+<div class="flex flex-col">
+<span class="font-display font-semibold text-sm leading-tight text-[var(--text-primary)]">Mannan Mishra</span>
+<span class="font-mono text-[11px] text-[var(--text-secondary)]">portfolio.dev</span>
+</div>
+</a>
+<!-- Desktop Navigation Links (>= md) -->
+<nav class="hidden md:flex items-center gap-1.5 font-display text-sm font-medium text-[var(--text-secondary)]">
+<a class="px-3 py-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-all" href="#hero">Overview</a>
+<a class="px-3 py-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-all" href="#about">About</a>
+<a class="px-3 py-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-all" href="#skills">Capabilities</a>
+<a class="px-3 py-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-all" href="#education">Education &amp; Training</a>
+<a class="px-3 py-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-all" href="#certifications">Simulations</a>
+<a class="px-3 py-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-all" href="#contact">Contact</a>
+</nav>
+<!-- Controls: Status Indicator, Theme Toggle & Mobile Menu Trigger -->
+<div class="flex items-center gap-2">
+<!-- Status pill on desktop -->
+<div class="hidden lg:inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[11px] font-mono text-[var(--text-secondary)]">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--status-dot)] opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--status-dot)]"></span>
+</span>
+<span>Open to Roles</span>
+</div>
+<!-- Theme Switcher -->
+<button aria-label="Toggle visual theme" class="w-10 h-10 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] border border-transparent hover:border-[var(--border-color)] transition-all" id="theme-toggle">
+<span class="material-symbols-outlined text-[20px]" id="theme-icon">dark_mode</span>
+</button>
+<!-- Drawer Trigger (Mobile/Tablet < md) -->
+<button aria-label="Open Navigation Menu" class="md:hidden w-10 h-10 rounded-lg flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] border border-transparent hover:border-[var(--border-color)] transition-all" id="drawer-open-btn">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- =====================================================================
+       MOBILE FULLSCREEN MENU DRAWER (< md)
+       ===================================================================== -->
+<aside class="fixed inset-0 z-50 bg-[var(--bg-primary)]/95 backdrop-blur-2xl opacity-0 pointer-events-none transition-all duration-300 flex flex-col justify-between p-6 pt-safe pb-safe md:hidden" id="mobile-nav-drawer">
+<div class="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-bold text-xs bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--accent-primary)]">
+        MM
+      </div>
+<span class="font-display font-bold text-base text-[var(--text-primary)]">Mannan Mishra</span>
+</div>
+<button aria-label="Close Navigation Menu" class="w-10 h-10 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-secondary)]" id="drawer-close-btn">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-2 my-auto">
+<a class="drawer-nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-display font-semibold text-lg text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-all" href="#hero">
+<span class="font-mono text-xs text-[var(--accent-primary)]">00</span>
+<span>Overview</span>
+</a>
+<a class="drawer-nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-display font-semibold text-lg text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-all" href="#about">
+<span class="font-mono text-xs text-[var(--accent-primary)]">01</span>
+<span>About</span>
+</a>
+<a class="drawer-nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-display font-semibold text-lg text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-all" href="#skills">
+<span class="font-mono text-xs text-[var(--accent-primary)]">02</span>
+<span>Capabilities</span>
+</a>
+<a class="drawer-nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-display font-semibold text-lg text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-all" href="#education">
+<span class="font-mono text-xs text-[var(--accent-primary)]">03</span>
+<span>Education &amp; Training</span>
+</a>
+<a class="drawer-nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-display font-semibold text-lg text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-all" href="#certifications">
+<span class="font-mono text-xs text-[var(--accent-primary)]">04</span>
+<span>Job Simulations</span>
+</a>
+<a class="drawer-nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-display font-semibold text-lg text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-all" href="#contact">
+<span class="font-mono text-xs text-[var(--accent-primary)]">05</span>
+<span>Contact</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-[var(--border-color)] flex items-center justify-between text-xs text-[var(--text-secondary)] font-mono">
+<span>Rishra, WB, India</span>
+<span>B.Tech CSE '29</span>
+</div>
+</aside>
+<!-- =====================================================================
+       MAIN SCROLLABLE CONTAINER (Full Responsive Max-Width Grid)
+       ===================================================================== -->
+<main class="relative z-10 pt-20 md:pt-24 pb-28 md:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col gap-16 md:gap-24">
+<!-- ===================================================================
+         HERO SECTION (Responsive Split Layout: Grid on Desktop)
+         =================================================================== -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-2 sm:pt-6" id="hero">
+<!-- Left Column: Headline & Intro -->
+<div class="lg:col-span-7 flex flex-col gap-5">
+<!-- Status Badge -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-sm w-fit">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--status-dot)] opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--status-dot)]"></span>
+</span>
+<span class="font-mono text-[11px] sm:text-xs font-medium tracking-wide uppercase text-[var(--text-secondary)]">
+          Available for Internships &amp; AI Implementation
+        </span>
+</div>
+<!-- Headline & Editorial Intro -->
+<div class="flex flex-col gap-3">
+<p class="font-mono text-xs sm:text-sm font-semibold tracking-widest text-[var(--accent-secondary)] uppercase">
+          Mannan Mishra • Developer Portfolio
+        </p>
+<h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.18]">
+          Building dependable digital systems through <span class="text-[var(--accent-primary)]">Python</span>, clean code, and practical analytics.
+        </h1>
+<p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)] max-w-2xl">
+          Computer Science and Engineering undergraduate at Swami Vivekananda University, merging Python full-stack engineering with real-world exploratory data workflows.
+        </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<a class="h-11 px-6 rounded-xl font-medium text-sm flex items-center justify-center gap-2 bg-[var(--accent-primary)] text-[#00354a] font-semibold hover:brightness-110 active:scale-[0.98] transition-all shadow-sm" href="#about">
+<span>Explore Profile</span>
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</a>
+<a class="h-11 px-6 rounded-xl font-medium text-sm flex items-center justify-center gap-2 bg-[var(--bg-surface)] border border-[var(--border-color)] text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] active:scale-[0.98] transition-all" href="#contact">
+<span class="material-symbols-outlined text-[18px] text-[var(--accent-secondary)]">mail</span>
+<span>Contact Channels</span>
+</a>
+</div>
+<!-- External Quick Links -->
+<div class="flex items-center gap-2 pt-2">
+<span class="font-mono text-xs text-[var(--text-muted)]">Verified Profiles:</span>
+<a class="px-3 py-1.5 rounded-lg text-xs font-mono border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-all flex items-center gap-1.5" href="https://github.com/Mannan-Mishra-Dev" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg><span>GitHub</span></a>
+<a class="px-3 py-1.5 rounded-lg text-xs font-mono border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-secondary)] hover:border-[var(--accent-secondary)] transition-all flex items-center gap-1.5" href="https://linkedin.com/in/mannan-mishra-4325b037b" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="w-3.5 h-3.5 fill-[#0A66C2]" viewbox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg><span>LinkedIn</span></a>
+</div>
+</div>
+<!-- Right Column: Identity / Snapshot Bento Card -->
+<div class="lg:col-span-5">
+<div class="theme-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center font-display font-bold text-xl text-[var(--accent-primary)] shadow-sm">
+              MM
+            </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-display font-bold text-lg text-[var(--text-primary)]">Mannan Mishra</span>
+<span class="material-symbols-outlined text-[18px] text-[var(--accent-primary)] filled-symbol">verified</span>
+</div>
+<span class="font-mono text-xs text-[var(--text-secondary)]">📍 Rishra, West Bengal, India</span>
+</div>
+</div>
+<span class="font-mono text-xs px-2.5 py-1 rounded-md border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-secondary)]">
+            B.Tech '29
+          </span>
+</div>
+<div class="h-[1px] w-full bg-[var(--border-subtle)]"></div>
+<!-- Direct metadata strip -->
+<div class="grid grid-cols-2 gap-4 text-xs">
+<div class="flex flex-col gap-0.5">
+<span class="text-[var(--text-muted)] font-mono text-[10px] uppercase">Focus Specialization</span>
+<span class="text-[var(--text-primary)] font-semibold text-sm">Full Stack &amp; Data</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-[var(--text-muted)] font-mono text-[10px] uppercase">Current CGPA</span>
+<span class="text-[var(--accent-primary)] font-mono font-bold text-sm">7.95 / 10.0</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 text-xs">
+<div class="flex flex-col gap-0.5">
+<span class="text-[var(--text-muted)] font-mono text-[10px] uppercase">Institution</span>
+<span class="text-[var(--text-primary)] font-medium">Swami Vivekananda Univ.</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-[var(--text-muted)] font-mono text-[10px] uppercase">Core Strength</span>
+<span class="text-[var(--text-primary)] font-medium">Python &amp; MySQL</span>
+</div>
+</div>
+<!-- Verified Badges -->
+<div class="flex flex-wrap gap-2 pt-2 border-t border-[var(--border-subtle)]">
+<span class="font-mono text-xs px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-secondary)]">Python 3.12</span>
+<span class="font-mono text-xs px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-secondary)]">JavaScript</span>
+<span class="font-mono text-xs px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-secondary)]">MySQL</span>
+<span class="font-mono text-xs px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-secondary)]">EDA &amp; AI</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================================================================
+         01. ABOUT ME SECTION
+         =================================================================== -->
+<section class="flex flex-col gap-6 scroll-mt-24" id="about">
+<div class="flex items-center gap-3">
+<span class="font-mono text-xs font-semibold text-[var(--accent-primary)] uppercase tracking-wider">01. Profile &amp; Bio</span>
+<div class="h-[1px] flex-1 bg-[var(--border-color)]"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<div class="lg:col-span-7 flex flex-col gap-4">
+<h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+          Foundational Software &amp; Data Discipline.
+        </h2>
+<div class="theme-card rounded-2xl p-6 flex flex-col gap-4 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
+<p>
+            I am a first-year undergraduate pursuing my <strong class="text-[var(--text-primary)] font-semibold">B.Tech in Computer Science and Engineering at Swami Vivekananda University</strong> (2025–2029). My focus centers on establishing robust fundamentals across full-stack Python application engineering and scientific data analytics.
+          </p>
+<p>
+            Beyond textbook theory, I routinely engage in end-to-end technical simulations with corporate curricula like <span class="text-[var(--accent-primary)] font-medium">Deloitte, TATA, BCG X, Commonwealth Bank, and British Airways</span>. These exercises cultivate disciplined habits in exploratory data analysis, data hygiene, and automated prompt engineering.
+          </p>
+<p>
+            I aim to bridge backend architecture and applied machine intelligence to engineer durable, pragmatic software solutions.
+          </p>
+</div>
+</div>
+<!-- Languages & Personal Interests Bento -->
+<div class="lg:col-span-5 flex flex-col gap-4">
+<!-- Languages Card -->
+<div class="theme-card rounded-2xl p-5 flex flex-col gap-3">
+<div class="flex items-center gap-2 text-[var(--accent-secondary)]">
+<span class="material-symbols-outlined text-[20px]">translate</span>
+<span class="font-display font-semibold text-base text-[var(--text-primary)]">Communication Languages</span>
+</div>
+<div class="flex flex-wrap gap-2.5">
+<div class="px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-color)] text-xs flex items-center gap-2">
+<span class="font-medium text-[var(--text-primary)]">English</span>
+<span class="font-mono text-[10px] text-[var(--accent-secondary)] font-semibold">Proficient</span>
+</div>
+<div class="px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-color)] text-xs flex items-center gap-2">
+<span class="font-medium text-[var(--text-primary)]">Hindi</span>
+<span class="font-mono text-[10px] text-[var(--text-muted)]">Native</span>
+</div>
+<div class="px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-color)] text-xs flex items-center gap-2">
+<span class="font-medium text-[var(--text-primary)]">Bengali</span>
+<span class="font-mono text-[10px] text-[var(--text-muted)]">Native</span>
+</div>
+</div>
+</div>
+<!-- Personal Interests Card -->
+<div class="theme-card rounded-2xl p-5 flex flex-col gap-3">
+<div class="flex items-center gap-2 text-[var(--accent-primary)]">
+<span class="material-symbols-outlined text-[20px]">sports_esports</span>
+<span class="font-display font-semibold text-base text-[var(--text-primary)]">Personal Interests</span>
+</div>
+<p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+            Technology innovation, systems architecture, gaming strategy &amp; video games, and exploring modern developer toolings.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================================================================
+         02. SKILLS & TECHNOLOGIES
+         =================================================================== -->
+<section class="flex flex-col gap-6 scroll-mt-24" id="skills">
+<div class="flex items-center gap-3">
+<span class="font-mono text-xs font-semibold text-[var(--accent-primary)] uppercase tracking-wider">02. Capabilities</span>
+<div class="h-[1px] flex-1 bg-[var(--border-color)]"></div>
+</div>
+<div class="flex flex-col gap-1.5">
+<h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+        Technical Toolset
+      </h2>
+<p class="text-xs sm:text-sm text-[var(--text-secondary)]">
+        Categorized technical competencies and verified development environments.
+      </p>
+</div>
+<!-- Responsive Multi-column Grid for Capabilities -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Category: Languages -->
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-[var(--accent-primary)]">terminal</span>
+<span class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">Core Languages</span>
+</div>
+<span class="font-mono text-[11px] text-[var(--text-muted)]">3 Languages</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Python</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">JavaScript</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">SQL</span>
+</div>
+</div>
+<!-- Category: Web Development -->
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-[var(--accent-secondary)]">web</span>
+<span class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">Web Development</span>
+</div>
+<span class="font-mono text-[11px] text-[var(--text-muted)]">Full Stack</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">HTML5</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">CSS3</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Responsive Design</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Frontend Architecture</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Backend Development</span>
+</div>
+</div>
+<!-- Category: Databases -->
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-blue-500">database</span>
+<span class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">Database Systems</span>
+</div>
+<span class="font-mono text-[11px] text-[var(--text-muted)]">Relational</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">MySQL</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Relational Schema</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">SQL Queries &amp; Joins</span>
+</div>
+</div>
+<!-- Category: Data Science & AI -->
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-cyan-500">analytics</span>
+<span class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">Data Science &amp; AI</span>
+</div>
+<span class="font-mono text-[11px] text-[var(--text-muted)]">Analytics Track</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Data Cleaning</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Exploratory Data Analysis</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Data Visualization</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Statistical Metrics</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">ML Basics</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Generative AI Models</span>
+</div>
+</div>
+<!-- Category: Tooling & Workflows -->
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-[var(--text-muted)]">build</span>
+<span class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">Tools &amp; Workspaces</span>
+</div>
+<span class="font-mono text-[11px] text-[var(--text-muted)]">Environment</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Git</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">GitHub</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">VS Code</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Jupyter Notebook</span>
+<span class="theme-chip font-mono text-xs px-2.5 py-1 rounded-md">Version Control</span>
+</div>
+</div>
+<!-- Category: Professional / Soft Skills -->
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-emerald-500">psychology</span>
+<span class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">Core Engineering Mindset</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2.5 text-xs text-[var(--text-secondary)]">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-emerald-500">check_circle</span>
+<span>Problem Solving</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-emerald-500">check_circle</span>
+<span>Team Collaboration</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-emerald-500">check_circle</span>
+<span>Communication</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-emerald-500">check_circle</span>
+<span>Time Management</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================================================================
+         03. EDUCATION & PROFESSIONAL TRAINING
+         =================================================================== -->
+<section class="flex flex-col gap-6 scroll-mt-24" id="education">
+<div class="flex items-center gap-3">
+<span class="font-mono text-xs font-semibold text-[var(--accent-primary)] uppercase tracking-wider">03. Growth Timeline</span>
+<div class="h-[1px] flex-1 bg-[var(--border-color)]"></div>
+</div>
+<div class="flex flex-col gap-1.5">
+<h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+        Education &amp; Training
+      </h2>
+<p class="text-xs sm:text-sm text-[var(--text-secondary)]">
+        Academic credentials paired with intensive, dedicated technical training programs.
+      </p>
+</div>
+<!-- Responsive Grid: Academics (Left) and Technical Training (Right) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Column 1: Formal Academics -->
+<div class="flex flex-col gap-4">
+<span class="font-mono text-xs font-semibold text-[var(--accent-primary)] uppercase tracking-wider">
+          Formal Academics
+        </span>
+<!-- College: B.Tech -->
+<div class="theme-card rounded-2xl p-5 flex flex-col gap-2.5 border-l-4 border-l-[var(--accent-primary)]">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<span class="font-mono text-xs px-2.5 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--accent-primary)] font-medium">
+              2025 – 2029
+            </span>
+<span class="font-mono text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2.5 py-0.5 rounded">
+              Pursuing • CGPA 7.95
+            </span>
+</div>
+<div>
+<h3 class="font-display font-bold text-base sm:text-lg text-[var(--text-primary)]">
+              B.Tech in Computer Science and Engineering
+            </h3>
+<p class="text-xs sm:text-sm text-[var(--text-secondary)]">Swami Vivekananda University, Barrackpore</p>
+</div>
+</div>
+<!-- Class XII -->
+<div class="theme-card rounded-2xl p-5 flex flex-col gap-2.5">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<span class="font-mono text-xs px-2.5 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--text-muted)]">
+              Completed 2025
+            </span>
+<span class="font-mono text-xs font-semibold text-[var(--text-primary)]">
+              Score: 70%
+            </span>
+</div>
+<div>
+<h3 class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">
+              Class XII — Higher Secondary (Science)
+            </h3>
+<p class="text-xs text-[var(--text-secondary)]">Radhika Town High School, Rishra</p>
+</div>
+</div>
+<!-- Class X -->
+<div class="theme-card rounded-2xl p-5 flex flex-col gap-2.5">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<span class="font-mono text-xs px-2.5 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--text-muted)]">
+              Completed 2023
+            </span>
+<span class="font-mono text-xs font-semibold text-[var(--text-primary)]">
+              Score: 59%
+            </span>
+</div>
+<div>
+<h3 class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">
+              Class X — Secondary Education (WBBSE)
+            </h3>
+<p class="text-xs text-[var(--text-secondary)]">Radhika Town High School, Rishra</p>
+</div>
+</div>
+</div>
+<!-- Column 2: Dedicated Technical Training -->
+<div class="flex flex-col gap-4">
+<span class="font-mono text-xs font-semibold text-[var(--accent-secondary)] uppercase tracking-wider">
+          Dedicated Technical Training &amp; Ongoing Learning
+        </span>
+<!-- Program 1: Python Full Stack -->
+<div class="theme-card rounded-2xl p-5 flex flex-col gap-3 border-l-4 border-l-[var(--accent-secondary)]">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<span class="font-mono text-xs px-2.5 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--accent-secondary)] font-medium">
+              Dec 2025 – Aug 2026
+            </span>
+<span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--text-muted)] font-medium">
+              Training Program
+            </span>
+</div>
+<div>
+<h3 class="font-display font-bold text-base sm:text-lg text-[var(--text-primary)]">
+              Python Full Stack Web Development
+            </h3>
+<p class="text-xs sm:text-sm font-mono text-[var(--accent-secondary)]">PBSSD, Learning Hub</p>
+</div>
+<p class="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+            Comprehensive curriculum mastering interactive frontend structures (HTML5, CSS3, JavaScript), server-side logic in Python, and structured MySQL database query design.
+          </p>
+</div>
+<!-- Program 2: Data Science -->
+<div class="theme-card rounded-2xl p-5 flex flex-col gap-3 border-l-4 border-l-cyan-500">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<span class="font-mono text-xs px-2.5 py-0.5 rounded bg-[var(--bg-secondary)] text-cyan-400 font-medium">
+              April 2026 – Present
+            </span>
+<span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-cyan-500 font-semibold">
+              Active Track
+            </span>
+</div>
+<div>
+<h3 class="font-display font-bold text-base sm:text-lg text-[var(--text-primary)]">
+              Data Science
+            </h3>
+<p class="text-xs sm:text-sm font-mono text-cyan-400">Learning Hub</p>
+</div>
+<p class="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+            Focused pipeline construction covering Python data hygiene, exploratory data analysis (EDA), visual metric rendering, introductory ML classification, and Jupyter experimentation.
+          </p>
+</div>
+<div class="theme-card rounded-2xl p-5 flex flex-col gap-3 border-l-4 border-l-emerald-500"><div class="flex items-center justify-between flex-wrap gap-2"><span class="font-mono text-xs px-2.5 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--text-secondary)] font-medium">Mar 2026 – May 2026</span><span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 font-semibold">Grade O</span></div><div><h3 class="font-display font-bold text-base sm:text-lg text-[var(--text-primary)]">Internship in Python Fullstack with AI</h3><p class="text-xs sm:text-sm font-mono text-emerald-400">Learning Hub, Kolkata</p></div><p class="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">Covered HTML5, CSS3, JavaScript, Python, and MongoDB, with practical experience designing, developing, integrating, and maintaining full stack web applications.</p></div>
+</div>
+</div>
+</section>
+<!-- ===================================================================
+         04. CERTIFICATIONS & JOB SIMULATIONS (5 Forage simulations)
+         =================================================================== -->
+<section class="flex flex-col gap-6 scroll-mt-24" id="certifications">
+<div class="flex items-center gap-3">
+<span class="font-mono text-xs font-semibold text-[var(--accent-primary)] uppercase tracking-wider">04. Credentials</span>
+<div class="h-[1px] flex-1 bg-[var(--border-color)]"></div>
+</div>
+<div class="flex flex-col gap-1.5">
+<h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+        Industry Job Simulations
+      </h2>
+<p class="text-xs sm:text-sm text-[var(--text-secondary)]">
+        Practical corporate problem-solving tracks completed through Forage.
+      </p>
+</div>
+<!-- Responsive Grid: 1 col on mobile, 2 col on tablet, 3 col on large desktop -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+<!-- 1. Deloitte -->
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+<span class="font-display font-bold text-base text-[var(--text-primary)]">Deloitte</span>
+</div>
+<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
+              2026
+            </span>
+</div>
+<div>
+<h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">Data Analytics Job Simulation</h3>
+<span class="font-mono text-[11px] text-[var(--text-muted)]">Platform: Forage</span>
+</div>
+<p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+            Conducted forensic business data inspection, cleaned discrepancies in client datasets, and prepared analytical summaries for executive decision making.
+          </p>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Data Cleaning</span>
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">EDA</span>
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Insights Presentation</span>
+</div>
+</div>
+<!-- 2. TATA -->
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></span>
+<span class="font-display font-bold text-base text-[var(--text-primary)]">TATA</span>
+</div>
+<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
+              2026
+            </span>
+</div>
+<div>
+<h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">GenAI Powered Data Analytics</h3>
+<span class="font-mono text-[11px] text-[var(--text-muted)]">Platform: Forage</span>
+</div>
+<p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+            Employed generative AI models to accelerate complex data transformations, identify anomalies, and draft automated executive intelligence briefings.
+          </p>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Generative AI</span>
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Automated Cleaning</span>
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Data Interpretation</span>
+</div>
+</div>
+<!-- 3. BCG X -->
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-cyan-500 shrink-0"></span>
+<span class="font-display font-bold text-base text-[var(--text-primary)]">BCG X</span>
+</div>
+<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
+              2026
+            </span>
+</div>
+<div>
+<h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">GenAI Job Simulation</h3>
+<span class="font-mono text-[11px] text-[var(--text-muted)]">Platform: Forage</span>
+</div>
+<p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+            Researched prompt architecture patterns, tested foundational model responses for business context reliability, and structured AI advisory deliverables.
+          </p>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Prompt Engineering</span>
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">LLM Benchmarking</span>
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">AI Strategy</span>
+</div>
+</div>
+<!-- 4. Commonwealth Bank -->
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+<span class="font-display font-bold text-base text-[var(--text-primary)]">Commonwealth Bank</span>
+</div>
+<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
+              2026
+            </span>
+</div>
+<div>
+<h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">Introduction to Data Science</h3>
+<span class="font-mono text-[11px] text-[var(--text-muted)]">Platform: Forage</span>
+</div>
+<p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+            Investigated customer transaction patterns through statistical testing and framed quantitative conclusions to support risk mitigation policies.
+          </p>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Statistical Modeling</span>
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Data Hygiene</span>
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Risk Metrics</span>
+</div>
+</div>
+<!-- 5. British Airways -->
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-3 md:col-span-2 lg:col-span-1">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0"></span>
+<span class="font-display font-bold text-base text-[var(--text-primary)]">British Airways</span>
+</div>
+<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
+              2026
+            </span>
+</div>
+<div>
+<h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">Data Science Job Simulation</h3>
+<span class="font-mono text-[11px] text-[var(--text-muted)]">Platform: Forage</span>
+</div>
+<p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+            Programmed web scraping routines to extract customer flight reviews, performed sentiment classification, and constructed predictive conversion models.
+          </p>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border-subtle)]">
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Web Scraping</span>
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Sentiment Analysis</span>
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Predictive Modeling</span>
+</div>
+</div>
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-3 md:col-span-2 lg:col-span-1"><div class="flex flex-col gap-2"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span><span class="font-display font-bold text-base text-[var(--text-primary)]">Learning Hub</span></div><span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-emerald-500">Grade O</span></div><div><h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">Internship in Python Fullstack with AI</h3><span class="font-mono text-[11px] text-[var(--text-muted)]">Issuer: Learning Hub, Kolkata</span></div><p class="text-xs leading-relaxed text-[var(--text-secondary)]">Three month full stack internship focused on practical web application development with Python, MongoDB, and JavaScript.</p></div><div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border-subtle)]"><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Python</span><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Full Stack Web Development</span><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">MongoDB</span><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">JavaScript</span></div></div>
+</div>
+</section>
+<!-- ===================================================================
+         05. GET IN TOUCH (Direct Professional Channels Only, No Form)
+         =================================================================== -->
+<section class="flex flex-col gap-6 scroll-mt-24" id="contact">
+<div class="flex items-center gap-3">
+<span class="font-mono text-xs font-semibold text-[var(--accent-primary)] uppercase tracking-wider">05. Connect</span>
+<div class="h-[1px] flex-1 bg-[var(--border-color)]"></div>
+</div>
+<div class="flex flex-col gap-1.5">
+<h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+        Let's Start a Conversation.
+      </h2>
+<p class="text-xs sm:text-sm text-[var(--text-secondary)] max-w-xl">
+        Open for technical internships, student developer roles, and practical software collaborations. Connect through any preferred channel below.
+      </p>
+</div>
+<!-- Responsive Clean Contact Channels Layout (Grid of 4 Interactive Cards + 1 Location Card) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Email Address -->
+<a class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--accent-primary)] hover:-translate-y-0.5 transition-all group" href="mailto:mannanmishra2347@email.com"><div class="flex items-center justify-between"><div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] flex items-center justify-center shrink-0"><svg aria-hidden="true" class="w-5 h-5" viewbox="0 0 24 24"><path d="M22 6.5V18a2 2 0 0 1-2 2h-3V11.5L12 15l-5-3.5V20H4a2 2 0 0 1-2-2V6.5l10 7 10-7z" fill="#4285F4"></path><path d="M2 6.5A2 2 0 0 1 4 5h16a2 2 0 0 1 2 1.5l-10 7-10-7z" fill="#EA4335"></path><path d="M17 20h3a2 2 0 0 0 2-2V9.5l-5 3.5V20z" fill="#34A853"></path><path d="M2 9.5V18a2 2 0 0 0 2 2h3v-7L2 9.5z" fill="#FBBC05"></path></svg></div><span class="material-symbols-outlined text-[18px] text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors">arrow_outward</span></div><div class="flex flex-col min-w-0"><span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">Direct Email</span><span class="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors break-all">mannanmishra2347@email.com</span></div></a>
+<!-- Phone / WhatsApp -->
+<a class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--accent-secondary)] hover:-translate-y-0.5 transition-all group" href="tel:+917449831747">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] text-[var(--accent-secondary)] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-[var(--text-muted)] group-hover:text-[var(--accent-secondary)] transition-colors">arrow_outward</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">Phone / WhatsApp</span>
+<span class="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-secondary)] transition-colors truncate">
+            +91 74498 31747
+          </span>
+</div>
+</a>
+<!-- LinkedIn -->
+<a class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:-translate-y-0.5 transition-all group" href="https://linkedin.com/in/mannan-mishra-4325b037b" rel="noopener noreferrer" target="_blank"><div class="flex items-center justify-between"><div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] text-[#0A66C2] flex items-center justify-center shrink-0"><svg aria-hidden="true" class="w-5 h-5 fill-[#0A66C2]" viewbox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg></div><span class="material-symbols-outlined text-[18px] text-[var(--text-muted)] group-hover:text-blue-400 transition-colors">arrow_outward</span></div><div class="flex flex-col min-w-0"><span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">LinkedIn Profile</span><span class="text-sm font-medium text-[var(--text-primary)] group-hover:text-blue-400 transition-colors truncate">mannan-mishra-4325b037b</span></div></a>
+<!-- GitHub -->
+<a class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-cyan-400 hover:-translate-y-0.5 transition-all group" href="https://github.com/Mannan-Mishra-Dev" rel="noopener noreferrer" target="_blank"><div class="flex items-center justify-between"><div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] text-[var(--text-primary)] flex items-center justify-center shrink-0"><svg aria-hidden="true" class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg></div><span class="material-symbols-outlined text-[18px] text-[var(--text-muted)] group-hover:text-cyan-400 transition-colors">arrow_outward</span></div><div class="flex flex-col min-w-0"><span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">GitHub Repository</span><span class="text-sm font-medium text-[var(--text-primary)] group-hover:text-cyan-400 transition-colors truncate">Mannan-Mishra-Dev</span></div></a>
+</div>
+<!-- Location & Availability Badge Strip -->
+<div class="theme-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[var(--bg-surface)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] text-blue-400 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">pin_drop</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">Physical Base</span>
+<span class="text-sm font-medium text-[var(--text-primary)]">
+            Rishra, West Bengal, India
+          </span>
+</div>
+</div>
+<div class="flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)]">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>Standard Indian Time (UTC+05:30)</span>
+</div>
+</div>
+</section>
+<!-- ===================================================================
+         FOOTER (Refined & Human-Designed)
+         =================================================================== -->
+<footer class="theme-card-subtle rounded-2xl p-6 sm:p-8 flex flex-col gap-6 text-xs text-[var(--text-secondary)]">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-md bg-[var(--bg-surface)] border border-[var(--border-color)] flex items-center justify-center font-mono font-bold text-xs text-[var(--accent-primary)]">
+          MM
+        </div>
+<span class="font-display font-bold text-base text-[var(--text-primary)]">Mannan Mishra</span>
+</div>
+<button aria-label="Back to top" class="w-9 h-9 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] flex items-center justify-center transition-all self-start sm:self-auto" id="back-to-top">
+<span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+</button>
+</div>
+<p class="text-xs leading-relaxed text-[var(--text-muted)] max-w-2xl">
+      Crafted with purposeful typography, structured responsive patterns, and dedicated engineering discipline. Designed without generic clutter or simulated showcase modules.
+    </p>
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-t border-[var(--border-subtle)] pt-4 gap-2 text-[11px] font-mono">
+<span>© 2026 Mannan Mishra. All verified credentials recorded.</span>
+<span>Rishra, West Bengal, India</span>
+</div>
+</footer>
+</main>
+<!-- =====================================================================
+       BOTTOM NAVIGATION BAR (Touch-Friendly Mobile Chrome < md)
+       Strictly NO projects tab
+       ===================================================================== -->
+<nav class="fixed bottom-0 inset-x-0 z-40 pb-safe glass-nav border-t md:hidden">
+<div class="flex items-center justify-around h-14 max-w-lg mx-auto px-2">
+<a class="flex flex-col items-center justify-center gap-0.5 text-[var(--accent-primary)] py-1 px-2.5 transition-colors" href="#hero">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span class="font-mono text-[10px] tracking-tight">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] py-1 px-2.5 transition-colors" href="#about">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="font-mono text-[10px] tracking-tight">About</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] py-1 px-2.5 transition-colors" href="#skills">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+<span class="font-mono text-[10px] tracking-tight">Skills</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] py-1 px-2.5 transition-colors" href="#education">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="font-mono text-[10px] tracking-tight">Timeline</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] py-1 px-2.5 transition-colors" href="#certifications">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span class="font-mono text-[10px] tracking-tight">Certs</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] py-1 px-2.5 transition-colors" href="#contact">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span class="font-mono text-[10px] tracking-tight">Contact</span>
+</a>
+</div>
+</nav>
+<!-- =====================================================================
+       CLIENT LOGIC & THEME SWITCHER
+       ===================================================================== -->
+
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+
+</body></html>
