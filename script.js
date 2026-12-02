@@ -8,13 +8,10 @@
       }
     })();
 
-// Initialize the cube after its container and Three.js have loaded.
 document.addEventListener("DOMContentLoaded", () => {
   (function() {
     const container = document.getElementById('threejs-container-ANIMATION_14');
     const devicePixelRatio = window.devicePixelRatio || 1;
-    // Deterministic scroll-triggered solving 3D Rubik's Cube centered throughout the page and fully responsive
-  // Base container is provided as `container`
   const width = container.clientWidth || window.innerWidth;
   const height = container.clientHeight || window.innerHeight;
   
@@ -36,7 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderer.domElement.style.zIndex = '0';
   container.appendChild(renderer.domElement);
   
-  // Lighting designed for Obsidian Kinetic palette (#0f131c, cyan #38bdf8, blue #2563eb)
   const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
   scene.add(ambientLight);
   
@@ -44,12 +40,10 @@ document.addEventListener("DOMContentLoaded", () => {
   dirLight1.position.set(6, 10, 8);
   scene.add(dirLight1);
   
-  // Electric cyan accent rim light matching Obsidian Kinetic
   const accentLight = new THREE.DirectionalLight(0x38bdf8, 0.7);
   accentLight.position.set(-6, -4, -6);
   scene.add(accentLight);
   
-  // Rubik's Cube Face Colors: Authentic sticker colors harmonized with dark/light themes
   const COLORS = {
     R: 0xdc2626, // Crimson red (+X)
     O: 0xf97316, // Vibrant orange (-X)
@@ -230,9 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Center the cube throughout all screen sizes and make scale responsive
   function updateCubeLayout(w) {
-    // Always keep x=0, y=0 to remain perfectly centered horizontally and vertically
     cubeGroup.position.set(0, 0, 0);
     
     if (w < 640) {
@@ -263,7 +255,6 @@ document.addEventListener("DOMContentLoaded", () => {
     currentProgress += (targetProgress - currentProgress) * 0.14;
     renderCubeState(currentProgress);
   
-    // Subtle 3D perspective rotation so the cube facets are clearly visible in the center
     const baseRotX = 0.45 + Math.sin(elapsedTime * 0.35) * 0.04 + currentProgress * 0.25;
     const baseRotY = 0.65 + elapsedTime * 0.08 + currentProgress * (Math.PI * 0.85);
     const baseRotZ = Math.cos(elapsedTime * 0.28) * 0.03;
@@ -354,7 +345,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 
-// Certificate preview dialog
 document.addEventListener('DOMContentLoaded', function () {
   var modal = document.getElementById('cert-modal');
   var title = document.getElementById('cert-modal-title');

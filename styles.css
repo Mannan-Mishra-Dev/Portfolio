@@ -133,7 +133,6 @@
 
 
 
-/* Certificate dialog motion preference */
 @media (prefers-reduced-motion: reduce) {
   #cert-modal, #cert-modal * {
     transition: none !important;
@@ -142,7 +141,6 @@
 }
 
 
-/* Keep the certificate dialog closed until a View button is activated. */
 #cert-modal[hidden] {
   display: none !important;
 }
