@@ -131,3 +131,18 @@
 
 :root[data-theme="light"] .cube-scene { opacity: 0.72; filter: brightness(1.12) saturate(1.2); }
 
+
+
+/* Certificate dialog motion preference */
+@media (prefers-reduced-motion: reduce) {
+  #cert-modal, #cert-modal * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* Keep the certificate dialog closed until a View button is activated. */
+#cert-modal[hidden] {
+  display: none !important;
+}

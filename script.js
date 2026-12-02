@@ -352,3 +352,64 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   });
+
+
+// Certificate preview dialog
+document.addEventListener('DOMContentLoaded', function () {
+  var modal = document.getElementById('cert-modal');
+  var title = document.getElementById('cert-modal-title');
+  var org = document.getElementById('cert-modal-org');
+  var frame = document.getElementById('cert-frame');
+  var lastFocused = null;
+
+  if (!modal || !title || !org || !frame) return;
+
+  function closeCertificate() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    frame.src = 'about:blank';
+    document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cert-src]'), function (button) {
+    button.addEventListener('click', function () {
+      var src = button.getAttribute('data-cert-src');
+      if (!src) return;
+      lastFocused = button;
+      title.textContent = button.getAttribute('data-cert-title') || '';
+      org.textContent = button.getAttribute('data-cert-org') || '';
+      var pdf = encodeURI(src);
+      frame.src = pdf + '#toolbar=0&view=FitH';
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var closeButton = modal.querySelector('button[aria-label="Close certificate"]');
+      if (closeButton) closeButton.focus();
+    });
+  });
+
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-cert-close]'), function (button) {
+    button.addEventListener('click', closeCertificate);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (modal.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeCertificate();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    var focusable = modal.querySelectorAll('a[href], button:not([disabled]):not([tabindex="-1"])');
+    if (!focusable.length) return;
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+});
