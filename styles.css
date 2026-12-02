@@ -131,6 +131,8 @@
 
 :root[data-theme="light"] .cube-scene { opacity: 0.72; filter: brightness(1.12) saturate(1.2); }
 
+:root[data-theme="dark"] .cube-scene { opacity: 0.42; filter: brightness(1.12); }
+
 
 
 @media (prefers-reduced-motion: reduce) {
