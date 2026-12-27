@@ -1,14 +1,19 @@
 (function() {
-      const stored = localStorage.getItem('mm_theme_pref');
-      if (stored) {
+      let stored = null;
+      try { stored = localStorage.getItem('mm_theme_pref'); } catch (e) { /* Storage may be disabled. */ }
+      if (stored === 'light' || stored === 'dark') {
         document.documentElement.setAttribute('data-theme', stored);
       } else {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const prefersDark = !window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
       }
     })();
 
-document.addEventListener("DOMContentLoaded", () => {
+window.initializePortfolioCube = function() {
+  if (window.portfolioCubeStarted || typeof THREE === "undefined") return;
+  const cubeContainer = document.getElementById("threejs-container-ANIMATION_14");
+  if (!cubeContainer) return;
+  try {
   (function() {
     const container = document.getElementById('threejs-container-ANIMATION_14');
     const devicePixelRatio = window.devicePixelRatio || 1;
@@ -169,7 +174,8 @@ document.addEventListener("DOMContentLoaded", () => {
   
   const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let isReducedMotion = mediaQuery.matches;
-  mediaQuery.addEventListener('change', () => { isReducedMotion = mediaQuery.matches; });
+  if (mediaQuery.addEventListener) mediaQuery.addEventListener('change', () => { isReducedMotion = mediaQuery.matches; });
+  else if (mediaQuery.addListener) mediaQuery.addListener(() => { isReducedMotion = mediaQuery.matches; });
   
   function applyLayerRotation(step, fraction) {
     const angle = step.angle * (1 - fraction);
@@ -279,7 +285,14 @@ document.addEventListener("DOMContentLoaded", () => {
   onWindowResize();
   animate();
   })();
-});
+  window.portfolioCubeStarted = true;
+  cubeContainer.parentNode.classList.add('cube-ready');
+  } catch (error) {
+    cubeContainer.innerHTML = "";
+    cubeContainer.parentNode.classList.add("cube-unavailable");
+  }
+};
+document.addEventListener("DOMContentLoaded", window.initializePortfolioCube);
 
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Theme toggle functionality
@@ -290,9 +303,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function syncThemeIcon() {
       const currentTheme = root.getAttribute('data-theme');
       if (currentTheme === 'light') {
-        themeIcon.textContent = 'light_mode';
+        themeIcon.querySelector('path').setAttribute('d', portfolioThemeIcons.light_mode);
       } else {
-        themeIcon.textContent = 'dark_mode';
+        themeIcon.querySelector('path').setAttribute('d', portfolioThemeIcons.dark_mode);
       }
     }
 
@@ -303,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentTheme = root.getAttribute('data-theme');
         const newTheme = currentTheme === 'light' ? 'dark' : 'light';
         root.setAttribute('data-theme', newTheme);
-        localStorage.setItem('mm_theme_pref', newTheme);
+        try { localStorage.setItem('mm_theme_pref', newTheme); } catch (e) { /* Theme still works for this visit. */ }
         syncThemeIcon();
       });
     }
@@ -315,6 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const drawerLinks = document.querySelectorAll('.drawer-nav-item');
 
     function openDrawer() {
+      drawer.hidden = false;
       drawer.classList.remove('opacity-0', 'pointer-events-none');
       drawer.classList.add('opacity-100');
       document.body.style.overflow = 'hidden';
@@ -323,11 +337,21 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeDrawer() {
       drawer.classList.remove('opacity-100');
       drawer.classList.add('opacity-0', 'pointer-events-none');
+      drawer.hidden = true;
       document.body.style.overflow = '';
     }
 
     if (drawerOpenBtn) drawerOpenBtn.addEventListener('click', openDrawer);
     if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768 && drawer && !drawer.hidden) closeDrawer();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && drawer && !drawer.hidden) {
+        closeDrawer();
+        if (drawerOpenBtn) drawerOpenBtn.focus();
+      }
+    });
 
     drawerLinks.forEach(link => {
       link.addEventListener('click', () => {
@@ -363,14 +387,17 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-cert-src]'), function (button) {
-    button.addEventListener('click', function () {
+    button.addEventListener('click', function (event) {
       var src = button.getAttribute('data-cert-src');
       if (!src) return;
+      event.preventDefault();
       lastFocused = button;
       title.textContent = button.getAttribute('data-cert-title') || '';
       org.textContent = button.getAttribute('data-cert-org') || '';
       var pdf = encodeURI(src);
       frame.src = pdf + '#toolbar=0&view=FitH';
+      var openLink = document.getElementById('cert-open');
+      if (openLink) openLink.href = pdf;
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
       var closeButton = modal.querySelector('button[aria-label="Close certificate"]');

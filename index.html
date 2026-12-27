@@ -1,25 +1,30 @@
 <!DOCTYPE html>
 
 <html data-theme="dark" lang="en"><head>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Mannan Mishra | Developer Portfolio</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-
+<link rel="stylesheet" href="utilities.css"/>
 <link rel="stylesheet" href="styles.css"/>
-<script src="script.js"></script>
+<script defer src="icon-paths.js"></script>
+<script defer src="script.js"></script>
 
 </head>
 <body class="antialiased min-h-screen relative selection:bg-blue-500/20 selection:text-blue-400 overflow-x-hidden">
+<noscript><style>header nav{display:flex!important;flex-wrap:wrap;gap:.5rem}header{position:relative!important}#theme-toggle,#drawer-open-btn,#mobile-nav-drawer,.cube-scene{display:none!important}#hero{padding-top:2rem!important}</style><p style="padding:1rem">JavaScript is disabled. Portfolio content and navigation remain available.</p></noscript>
 <!-- Architectural Background Texture -->
 <div class="fixed inset-0 bg-grid-subtle pointer-events-none opacity-40 z-0"></div>
 <!-- 3D Rubik's Cube Solving Background Scene (Centered & Subtle) -->
 <!-- STITCH_THREEJS_START:ANIMATION_14 class="fixed inset-0 w-full h-full pointer-events-none -z-10 bg-transparent flex items-center justify-center opacity-30" -->
 <div class="cube-scene fixed inset-0 h-screen h-[100dvh] w-full pointer-events-none -z-10 bg-transparent flex items-center justify-center opacity-30">
+
+<div class="cube-fallback" aria-hidden="true">
+  <div class="fallback-cube">
+    <i class="cube-face cube-front"></i><i class="cube-face cube-back"></i>
+    <i class="cube-face cube-right"></i><i class="cube-face cube-left"></i>
+    <i class="cube-face cube-top"></i><i class="cube-face cube-bottom"></i>
+  </div>
+</div>
 
 <div id="threejs-container-ANIMATION_14" class="absolute inset-0 h-screen h-[100dvh] w-full"></div>
 
@@ -53,11 +58,11 @@
 <div class="flex items-center gap-2">
 <!-- Theme Switcher -->
 <button aria-label="Toggle visual theme" class="w-10 h-10 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] border border-transparent hover:border-[var(--border-color)] transition-all" id="theme-toggle">
-<span class="material-symbols-outlined text-[20px]" id="theme-icon">dark_mode</span>
+<svg id="theme-icon" class="local-icon text-[20px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 3a9 9 0 1 0 9 12A9 9 0 0 1 12 3z"/></svg>
 </button>
 <!-- Drawer Trigger (Mobile/Tablet < md) -->
 <button aria-label="Open Navigation Menu" class="md:hidden w-10 h-10 rounded-lg flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] border border-transparent hover:border-[var(--border-color)] transition-all" id="drawer-open-btn">
-<span class="material-symbols-outlined text-[22px]">menu</span>
+<svg class="local-icon text-[22px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
 </button>
 </div>
 </div>
@@ -65,7 +70,7 @@
 <!-- =====================================================================
        MOBILE FULLSCREEN MENU DRAWER (< md)
        ===================================================================== -->
-<aside class="fixed inset-0 z-50 bg-[var(--bg-primary)]/95 backdrop-blur-2xl opacity-0 pointer-events-none transition-all duration-300 flex flex-col justify-between p-6 pt-safe pb-safe md:hidden" id="mobile-nav-drawer">
+<aside class="fixed inset-0 z-50 bg-[var(--bg-primary)]/95 backdrop-blur-2xl opacity-0 pointer-events-none transition-all duration-300 flex flex-col justify-between p-6 pt-safe pb-safe md:hidden" id="mobile-nav-drawer" hidden>
 <div class="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
 <div class="flex items-center gap-2.5">
 <div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-bold text-xs bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--accent-primary)]">
@@ -74,7 +79,7 @@
 <span class="font-display font-bold text-base text-[var(--text-primary)]">Mannan Mishra</span>
 </div>
 <button aria-label="Close Navigation Menu" class="w-10 h-10 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-secondary)]" id="drawer-close-btn">
-<span class="material-symbols-outlined text-[22px]">close</span>
+<svg class="local-icon text-[22px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M6 4.6 12 10.6l6-6L19.4 6 13.4 12l6 6-1.4 1.4-6-6-6 6L4.6 18l6-6-6-6z"/></svg>
 </button>
 </div>
 <nav class="flex flex-col gap-2 my-auto">
@@ -134,10 +139,10 @@
 <div class="flex flex-wrap items-center gap-3 pt-2">
 <a class="h-11 px-6 rounded-xl font-medium text-sm flex items-center justify-center gap-2 bg-[var(--accent-primary)] text-[#00354a] font-semibold hover:brightness-110 active:scale-[0.98] transition-all shadow-sm" href="#about">
 <span>Explore Profile</span>
-<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+<svg class="local-icon text-[18px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M11 3h2v14l5-5 1.4 1.4L12 21l-7.4-7.6L6 12l5 5z"/></svg>
 </a>
 <a class="h-11 px-6 rounded-xl font-medium text-sm flex items-center justify-center gap-2 bg-[var(--bg-surface)] border border-[var(--border-color)] text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] active:scale-[0.98] transition-all" href="#contact">
-<span class="material-symbols-outlined text-[18px] text-[var(--accent-secondary)]">mail</span>
+<svg class="local-icon text-[18px] text-[var(--accent-secondary)]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 5h18v14H3zm2 2v1l7 5 7-5V7l-7 5z"/></svg>
 <span>Contact Channels</span>
 </a>
 </div>
@@ -159,7 +164,7 @@
 <div class="flex flex-col">
 <div class="flex items-center gap-1.5">
 <span class="font-display font-bold text-lg text-[var(--text-primary)]">Mannan Mishra</span>
-<span class="material-symbols-outlined text-[18px] text-[var(--accent-primary)] filled-symbol">verified</span>
+<svg class="local-icon text-[18px] text-[var(--accent-primary)] filled-symbol" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2l3 2 3.5.5 1.5 3 2 3-1 3.5-.5 3.5-3 1.5-3 2-3.5-1-3.5-.5-1.5-3-2-3 1-3.5.5-3.5 3-1.5z M8 12l3 3 5-6-1.4-1.2-3.8 4.6-1.5-1.8z"/></svg>
 </div>
 <span class="font-mono text-xs text-[var(--text-secondary)]">📍 Rishra, West Bengal, India</span>
 </div>
@@ -230,7 +235,7 @@
 <!-- Languages Card -->
 <div class="theme-card rounded-2xl p-5 flex flex-col gap-3">
 <div class="flex items-center gap-2 text-[var(--accent-secondary)]">
-<span class="material-symbols-outlined text-[20px]">translate</span>
+<svg class="local-icon text-[20px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2 5h10v2H9a16 16 0 0 1-3 6l3 2-1 1.5-3-2L2 17l-1-1.6 3-2.2A15 15 0 0 1 2 9h2a12 12 0 0 0 1 3 13 13 0 0 0 2-5H2zm14 4h2l5 12h-2l-1.3-3h-5.4L13 21h-2zm-.9 7h3.8L17 11z"/></svg>
 <span class="font-display font-semibold text-base text-[var(--text-primary)]">Communication Languages</span>
 </div>
 <div class="flex flex-wrap gap-2.5">
@@ -251,7 +256,7 @@
 <!-- Personal Interests Card -->
 <div class="theme-card rounded-2xl p-5 flex flex-col gap-3">
 <div class="flex items-center gap-2 text-[var(--accent-primary)]">
-<span class="material-symbols-outlined text-[20px]">sports_esports</span>
+<svg class="local-icon text-[20px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7 6h10c3 0 4 3 5 9s-2 6-5 2l-2-2H9l-2 2c-3 4-6 4-5-2s2-9 5-9zm0 3v2H5v2h2v2h2v-2h2v-2H9V9zm9 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
 <span class="font-display font-semibold text-base text-[var(--text-primary)]">Personal Interests</span>
 </div>
 <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -283,7 +288,7 @@
 <div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[20px] text-[var(--accent-primary)]">terminal</span>
+<svg class="local-icon text-[20px] text-[var(--accent-primary)]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 5h18v14H3zm3 3 4 4-4 4 1.5 1.5 5.5-5.5-5.5-5.5zM13 15v2h5v-2z"/></svg>
 <span class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">Core Languages</span>
 </div>
 <span class="font-mono text-[11px] text-[var(--text-muted)]">3 Languages</span>
@@ -298,7 +303,7 @@
 <div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[20px] text-[var(--accent-secondary)]">web</span>
+<svg class="local-icon text-[20px] text-[var(--accent-secondary)]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2 4h20v16H2zm2 5v9h16V9zm0-3v2h16V6z"/></svg>
 <span class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">Web Development</span>
 </div>
 <span class="font-mono text-[11px] text-[var(--text-muted)]">Full Stack</span>
@@ -315,7 +320,7 @@
 <div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[20px] text-blue-500">database</span>
+<svg class="local-icon text-[20px] text-blue-500" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2c-5 0-9 2-9 5v10c0 3 4 5 9 5s9-2 9-5V7c0-3-4-5-9-5zm0 2c4 0 7 1.5 7 3s-3 3-7 3-7-1.5-7-3 3-3 7-3zm-7 6c3 3 11 3 14 0v3c-3 3-11 3-14 0zm0 6c3 3 11 3 14 0v1c0 2-3 3-7 3s-7-1-7-3z"/></svg>
 <span class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">Database Systems</span>
 </div>
 <span class="font-mono text-[11px] text-[var(--text-muted)]">Relational</span>
@@ -330,7 +335,7 @@
 <div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[20px] text-cyan-500">analytics</span>
+<svg class="local-icon text-[20px] text-cyan-500" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 20h18v2H1V2h2zm3-9h3v7H6zm5-5h3v12h-3zm5 3h3v9h-3z"/></svg>
 <span class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">Data Science &amp; AI</span>
 </div>
 <span class="font-mono text-[11px] text-[var(--text-muted)]">Analytics Track</span>
@@ -348,7 +353,7 @@
 <div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[20px] text-[var(--text-muted)]">build</span>
+<svg class="local-icon text-[20px] text-[var(--text-muted)]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M21 3a6 6 0 0 1-7 8L5 21l-3-3 10-9a6 6 0 0 1 8-7l-4 4 3 3z"/></svg>
 <span class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">Tools &amp; Workspaces</span>
 </div>
 <span class="font-mono text-[11px] text-[var(--text-muted)]">Environment</span>
@@ -365,25 +370,25 @@
 <div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[20px] text-emerald-500">psychology</span>
+<svg class="local-icon text-[20px] text-emerald-500" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a9 9 0 0 0-9 9c0 3 2 5 4 7v4h9v-5c3-2 5-5 5-8a8 8 0 0 0-9-7zm-1 4h2v4h4v2h-4v4h-2v-4H7v-2h4z"/></svg>
 <span class="font-display font-semibold text-sm sm:text-base text-[var(--text-primary)]">Core Engineering Mindset</span>
 </div>
 </div>
 <div class="grid grid-cols-2 gap-2.5 text-xs text-[var(--text-secondary)]">
 <div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[15px] text-emerald-500">check_circle</span>
+<svg class="local-icon text-[15px] text-emerald-500" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.5-1.5 3.5 3.5 7.5-8 1.5 1.5z"/></svg>
 <span>Problem Solving</span>
 </div>
 <div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[15px] text-emerald-500">check_circle</span>
+<svg class="local-icon text-[15px] text-emerald-500" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.5-1.5 3.5 3.5 7.5-8 1.5 1.5z"/></svg>
 <span>Team Collaboration</span>
 </div>
 <div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[15px] text-emerald-500">check_circle</span>
+<svg class="local-icon text-[15px] text-emerald-500" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.5-1.5 3.5 3.5 7.5-8 1.5 1.5z"/></svg>
 <span>Communication</span>
 </div>
 <div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[15px] text-emerald-500">check_circle</span>
+<svg class="local-icon text-[15px] text-emerald-500" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.5-1.5 3.5 3.5 7.5-8 1.5 1.5z"/></svg>
 <span>Time Management</span>
 </div>
 </div>
@@ -542,7 +547,7 @@
 </div>
 <div class="flex items-center gap-2"><span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
               2026
-            </span><button type="button" data-cert-src="Certificates/Deloitte Data analystics.pdf" data-cert-title="Deloitte — Data Analytics Job Simulation" data-cert-org="Deloitte" aria-haspopup="dialog" aria-controls="cert-modal" aria-label="View Deloitte Data Analytics certificate" class="accent-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:bg-[var(--accent-primary)] hover:text-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"><span aria-hidden="true" class="material-symbols-outlined text-base">visibility</span><span>View</span></button></div>
+            </span><a href="Certificates/Deloitte Data analystics.pdf" target="_blank" rel="noopener" data-cert-src="Certificates/Deloitte Data analystics.pdf" data-cert-title="Deloitte — Data Analytics Job Simulation" data-cert-org="Deloitte" aria-haspopup="dialog" aria-controls="cert-modal" aria-label="View Deloitte Data Analytics certificate" class="accent-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:bg-[var(--accent-primary)] hover:text-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"><svg class="local-icon text-base" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 5C6 5 2 10 1 12c1 2 5 7 11 7s10-5 11-7c-1-2-5-7-11-7zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg><span>View</span></a></div>
 </div>
 <div>
 <h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">Data Analytics Job Simulation</h3>
@@ -568,7 +573,7 @@
 </div>
 <div class="flex items-center gap-2"><span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
               2026
-            </span><button type="button" data-cert-src="Certificates/TATA GenAi Powered Data Analystics.pdf" data-cert-title="TATA — GenAI Powered Data Analytics" data-cert-org="TATA" aria-haspopup="dialog" aria-controls="cert-modal" aria-label="View TATA GenAI Powered Data Analytics certificate" class="accent-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:bg-[var(--accent-primary)] hover:text-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"><span aria-hidden="true" class="material-symbols-outlined text-base">visibility</span><span>View</span></button></div>
+            </span><a href="Certificates/TATA GenAi Powered Data Analystics.pdf" target="_blank" rel="noopener" data-cert-src="Certificates/TATA GenAi Powered Data Analystics.pdf" data-cert-title="TATA — GenAI Powered Data Analytics" data-cert-org="TATA" aria-haspopup="dialog" aria-controls="cert-modal" aria-label="View TATA GenAI Powered Data Analytics certificate" class="accent-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:bg-[var(--accent-primary)] hover:text-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"><svg class="local-icon text-base" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 5C6 5 2 10 1 12c1 2 5 7 11 7s10-5 11-7c-1-2-5-7-11-7zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg><span>View</span></a></div>
 </div>
 <div>
 <h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">GenAI Powered Data Analytics</h3>
@@ -594,7 +599,7 @@
 </div>
 <div class="flex items-center gap-2"><span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
               2026
-            </span><button type="button" data-cert-src="Certificates/BCG X GenAi Job.pdf" data-cert-title="BCG X — GenAI Job Simulation" data-cert-org="BCG X" aria-haspopup="dialog" aria-controls="cert-modal" aria-label="View BCG X GenAI Job certificate" class="accent-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:bg-[var(--accent-primary)] hover:text-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"><span aria-hidden="true" class="material-symbols-outlined text-base">visibility</span><span>View</span></button></div>
+            </span><a href="Certificates/BCG X GenAi Job.pdf" target="_blank" rel="noopener" data-cert-src="Certificates/BCG X GenAi Job.pdf" data-cert-title="BCG X — GenAI Job Simulation" data-cert-org="BCG X" aria-haspopup="dialog" aria-controls="cert-modal" aria-label="View BCG X GenAI Job certificate" class="accent-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:bg-[var(--accent-primary)] hover:text-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"><svg class="local-icon text-base" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 5C6 5 2 10 1 12c1 2 5 7 11 7s10-5 11-7c-1-2-5-7-11-7zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg><span>View</span></a></div>
 </div>
 <div>
 <h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">GenAI Job Simulation</h3>
@@ -620,7 +625,7 @@
 </div>
 <div class="flex items-center gap-2"><span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
               2026
-            </span><button type="button" data-cert-src="Certificates/Commonwealth bank Introduction to data science.pdf" data-cert-title="Commonwealth Bank — Introduction to Data Science" data-cert-org="Commonwealth Bank" aria-haspopup="dialog" aria-controls="cert-modal" aria-label="View Commonwealth Bank Introduction to Data Science certificate" class="accent-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:bg-[var(--accent-primary)] hover:text-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"><span aria-hidden="true" class="material-symbols-outlined text-base">visibility</span><span>View</span></button></div>
+            </span><a href="Certificates/Commonwealth bank Introduction to data science.pdf" target="_blank" rel="noopener" data-cert-src="Certificates/Commonwealth bank Introduction to data science.pdf" data-cert-title="Commonwealth Bank — Introduction to Data Science" data-cert-org="Commonwealth Bank" aria-haspopup="dialog" aria-controls="cert-modal" aria-label="View Commonwealth Bank Introduction to Data Science certificate" class="accent-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:bg-[var(--accent-primary)] hover:text-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"><svg class="local-icon text-base" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 5C6 5 2 10 1 12c1 2 5 7 11 7s10-5 11-7c-1-2-5-7-11-7zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg><span>View</span></a></div>
 </div>
 <div>
 <h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">Introduction to Data Science</h3>
@@ -646,7 +651,7 @@
 </div>
 <div class="flex items-center gap-2"><span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
               2026
-            </span><button type="button" data-cert-src="Certificates/British Airways Data Science.pdf" data-cert-title="British Airways — Data Science Job Simulation" data-cert-org="British Airways" aria-haspopup="dialog" aria-controls="cert-modal" aria-label="View British Airways Data Science certificate" class="accent-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:bg-[var(--accent-primary)] hover:text-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"><span aria-hidden="true" class="material-symbols-outlined text-base">visibility</span><span>View</span></button></div>
+            </span><a href="Certificates/British Airways Data Science.pdf" target="_blank" rel="noopener" data-cert-src="Certificates/British Airways Data Science.pdf" data-cert-title="British Airways — Data Science Job Simulation" data-cert-org="British Airways" aria-haspopup="dialog" aria-controls="cert-modal" aria-label="View British Airways Data Science certificate" class="accent-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:bg-[var(--accent-primary)] hover:text-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"><svg class="local-icon text-base" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 5C6 5 2 10 1 12c1 2 5 7 11 7s10-5 11-7c-1-2-5-7-11-7zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg><span>View</span></a></div>
 </div>
 <div>
 <h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">Data Science Job Simulation</h3>
@@ -662,7 +667,7 @@
 <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Predictive Modeling</span>
 </div>
 </div>
-<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-3 md:col-span-2 lg:col-span-1"><div class="flex flex-col gap-2"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span><span class="font-display font-bold text-base text-[var(--text-primary)]">Learning Hub</span></div><div class="flex items-center gap-2"><span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-emerald-500">Grade O</span><button type="button" data-cert-src="Certificates/Learning Hub.pdf" data-cert-title="Learning Hub — Internship in Python Fullstack with AI" data-cert-org="Learning Hub" aria-haspopup="dialog" aria-controls="cert-modal" aria-label="View Learning Hub Python Fullstack internship certificate" class="accent-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:bg-[var(--accent-primary)] hover:text-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"><span aria-hidden="true" class="material-symbols-outlined text-base">visibility</span><span>View</span></button></div></div><div><h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">Internship in Python Fullstack with AI</h3><span class="font-mono text-[11px] text-[var(--text-muted)]">Issuer: Learning Hub, Kolkata</span></div><p class="text-xs leading-relaxed text-[var(--text-secondary)]">Three month full stack internship focused on practical web application development with Python, MongoDB, and JavaScript.</p></div><div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border-subtle)]"><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Python</span><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Full Stack Web Development</span><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">MongoDB</span><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">JavaScript</span></div></div>
+<div class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-3 md:col-span-2 lg:col-span-1"><div class="flex flex-col gap-2"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span><span class="font-display font-bold text-base text-[var(--text-primary)]">Learning Hub</span></div><div class="flex items-center gap-2"><span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-emerald-500">Grade O</span><a href="Certificates/Learning Hub.pdf" target="_blank" rel="noopener" data-cert-src="Certificates/Learning Hub.pdf" data-cert-title="Learning Hub — Internship in Python Fullstack with AI" data-cert-org="Learning Hub" aria-haspopup="dialog" aria-controls="cert-modal" aria-label="View Learning Hub Python Fullstack internship certificate" class="accent-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:bg-[var(--accent-primary)] hover:text-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"><svg class="local-icon text-base" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 5C6 5 2 10 1 12c1 2 5 7 11 7s10-5 11-7c-1-2-5-7-11-7zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg><span>View</span></a></div></div><div><h3 class="font-display font-semibold text-sm text-[var(--text-primary)]">Internship in Python Fullstack with AI</h3><span class="font-mono text-[11px] text-[var(--text-muted)]">Issuer: Learning Hub, Kolkata</span></div><p class="text-xs leading-relaxed text-[var(--text-secondary)]">Three month full stack internship focused on practical web application development with Python, MongoDB, and JavaScript.</p></div><div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border-subtle)]"><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Python</span><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">Full Stack Web Development</span><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">MongoDB</span><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">JavaScript</span></div></div>
 </div>
 </section>
 <!-- ===================================================================
@@ -684,14 +689,14 @@
 <!-- Responsive Clean Contact Channels Layout (Grid of 4 Interactive Cards + 1 Location Card) -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 <!-- Email Address -->
-<a class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--accent-primary)] hover:-translate-y-0.5 transition-all group" href="mailto:mannanmishra2347@email.com"><div class="flex items-center justify-between"><div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] flex items-center justify-center shrink-0"><svg aria-hidden="true" class="w-5 h-5" viewbox="0 0 24 24"><path d="M22 6.5V18a2 2 0 0 1-2 2h-3V11.5L12 15l-5-3.5V20H4a2 2 0 0 1-2-2V6.5l10 7 10-7z" fill="#4285F4"></path><path d="M2 6.5A2 2 0 0 1 4 5h16a2 2 0 0 1 2 1.5l-10 7-10-7z" fill="#EA4335"></path><path d="M17 20h3a2 2 0 0 0 2-2V9.5l-5 3.5V20z" fill="#34A853"></path><path d="M2 9.5V18a2 2 0 0 0 2 2h3v-7L2 9.5z" fill="#FBBC05"></path></svg></div><span class="material-symbols-outlined text-[18px] text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors">arrow_outward</span></div><div class="flex flex-col min-w-0"><span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">Direct Email</span><span class="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors break-all">mannanmishra2347@email.com</span></div></a>
+<a class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--accent-primary)] hover:-translate-y-0.5 transition-all group" href="mailto:mannanmishra2347@email.com"><div class="flex items-center justify-between"><div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] flex items-center justify-center shrink-0"><svg aria-hidden="true" class="w-5 h-5" viewbox="0 0 24 24"><path d="M22 6.5V18a2 2 0 0 1-2 2h-3V11.5L12 15l-5-3.5V20H4a2 2 0 0 1-2-2V6.5l10 7 10-7z" fill="#4285F4"></path><path d="M2 6.5A2 2 0 0 1 4 5h16a2 2 0 0 1 2 1.5l-10 7-10-7z" fill="#EA4335"></path><path d="M17 20h3a2 2 0 0 0 2-2V9.5l-5 3.5V20z" fill="#34A853"></path><path d="M2 9.5V18a2 2 0 0 0 2 2h3v-7L2 9.5z" fill="#FBBC05"></path></svg></div><svg class="local-icon text-[18px] text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5 18 16 7H7V5h12v12h-2V8L6 19z"/></svg></div><div class="flex flex-col min-w-0"><span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">Direct Email</span><span class="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors break-all">mannanmishra2347@email.com</span></div></a>
 <!-- Phone / WhatsApp -->
 <a class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--accent-secondary)] hover:-translate-y-0.5 transition-all group" href="tel:+917449831747">
 <div class="flex items-center justify-between">
 <div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] text-[var(--accent-secondary)] flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[20px]">call</span>
+<svg class="local-icon text-[20px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M6 2 3 5c0 8 8 16 16 16l3-3-5-4-3 3c-3-1-6-4-7-7l3-3z"/></svg>
 </div>
-<span class="material-symbols-outlined text-[18px] text-[var(--text-muted)] group-hover:text-[var(--accent-secondary)] transition-colors">arrow_outward</span>
+<svg class="local-icon text-[18px] text-[var(--text-muted)] group-hover:text-[var(--accent-secondary)] transition-colors" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5 18 16 7H7V5h12v12h-2V8L6 19z"/></svg>
 </div>
 <div class="flex flex-col min-w-0">
 <span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">Phone / WhatsApp</span>
@@ -701,15 +706,15 @@
 </div>
 </a>
 <!-- LinkedIn -->
-<a class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:-translate-y-0.5 transition-all group" href="https://linkedin.com/in/mannan-mishra-4325b037b" rel="noopener noreferrer" target="_blank"><div class="flex items-center justify-between"><div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] text-[#0A66C2] flex items-center justify-center shrink-0"><svg aria-hidden="true" class="w-5 h-5 fill-[#0A66C2]" viewbox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg></div><span class="material-symbols-outlined text-[18px] text-[var(--text-muted)] group-hover:text-blue-400 transition-colors">arrow_outward</span></div><div class="flex flex-col min-w-0"><span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">LinkedIn Profile</span><span class="text-sm font-medium text-[var(--text-primary)] group-hover:text-blue-400 transition-colors truncate">mannan-mishra-4325b037b</span></div></a>
+<a class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:-translate-y-0.5 transition-all group" href="https://linkedin.com/in/mannan-mishra-4325b037b" rel="noopener noreferrer" target="_blank"><div class="flex items-center justify-between"><div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] text-[#0A66C2] flex items-center justify-center shrink-0"><svg aria-hidden="true" class="w-5 h-5 fill-[#0A66C2]" viewbox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg></div><svg class="local-icon text-[18px] text-[var(--text-muted)] group-hover:text-blue-400 transition-colors" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5 18 16 7H7V5h12v12h-2V8L6 19z"/></svg></div><div class="flex flex-col min-w-0"><span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">LinkedIn Profile</span><span class="text-sm font-medium text-[var(--text-primary)] group-hover:text-blue-400 transition-colors truncate">mannan-mishra-4325b037b</span></div></a>
 <!-- GitHub -->
-<a class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-cyan-400 hover:-translate-y-0.5 transition-all group" href="https://github.com/Mannan-Mishra-Dev" rel="noopener noreferrer" target="_blank"><div class="flex items-center justify-between"><div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] text-[var(--text-primary)] flex items-center justify-center shrink-0"><svg aria-hidden="true" class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg></div><span class="material-symbols-outlined text-[18px] text-[var(--text-muted)] group-hover:text-cyan-400 transition-colors">arrow_outward</span></div><div class="flex flex-col min-w-0"><span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">GitHub Repository</span><span class="text-sm font-medium text-[var(--text-primary)] group-hover:text-cyan-400 transition-colors truncate">Mannan-Mishra-Dev</span></div></a>
+<a class="theme-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-cyan-400 hover:-translate-y-0.5 transition-all group" href="https://github.com/Mannan-Mishra-Dev" rel="noopener noreferrer" target="_blank"><div class="flex items-center justify-between"><div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] text-[var(--text-primary)] flex items-center justify-center shrink-0"><svg aria-hidden="true" class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg></div><svg class="local-icon text-[18px] text-[var(--text-muted)] group-hover:text-cyan-400 transition-colors" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5 18 16 7H7V5h12v12h-2V8L6 19z"/></svg></div><div class="flex flex-col min-w-0"><span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">GitHub Repository</span><span class="text-sm font-medium text-[var(--text-primary)] group-hover:text-cyan-400 transition-colors truncate">Mannan-Mishra-Dev</span></div></a>
 </div>
 <!-- Location & Availability Badge Strip -->
 <div class="theme-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[var(--bg-surface)]">
 <div class="flex items-center gap-3">
 <div class="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] text-blue-400 flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[20px]">pin_drop</span>
+<svg class="local-icon text-[20px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
 </div>
 <div class="flex flex-col">
 <span class="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">Physical Base</span>
@@ -736,7 +741,7 @@
 <span class="font-display font-bold text-base text-[var(--text-primary)]">Mannan Mishra</span>
 </div>
 <button aria-label="Back to top" class="w-9 h-9 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] flex items-center justify-center transition-all self-start sm:self-auto" id="back-to-top">
-<span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+<svg class="local-icon text-[20px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M11 21h2V7l5 5 1.4-1.4L12 3l-7.4 7.6L6 12l5-5z"/></svg>
 </button>
 </div>
 <p class="text-xs leading-relaxed text-[var(--text-muted)] max-w-2xl">
@@ -755,27 +760,27 @@
 <nav class="fixed bottom-0 inset-x-0 z-40 pb-safe glass-nav border-t md:hidden">
 <div class="flex items-center justify-around h-14 max-w-lg mx-auto px-2">
 <a class="flex flex-col items-center justify-center gap-0.5 text-[var(--accent-primary)] py-1 px-2.5 transition-colors" href="#hero">
-<span class="material-symbols-outlined text-[20px]">home</span>
+<svg class="local-icon text-[20px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2 11 12 2l10 9h-3v10h-5v-7h-4v7H5V11z"/></svg>
 <span class="font-mono text-[10px] tracking-tight">Home</span>
 </a>
 <a class="flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] py-1 px-2.5 transition-colors" href="#about">
-<span class="material-symbols-outlined text-[20px]">person</span>
+<svg class="local-icon text-[20px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 10c-5 0-9 3-9 7h18c0-4-4-7-9-7z"/></svg>
 <span class="font-mono text-[10px] tracking-tight">About</span>
 </a>
 <a class="flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] py-1 px-2.5 transition-colors" href="#skills">
-<span class="material-symbols-outlined text-[20px]">terminal</span>
+<svg class="local-icon text-[20px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 5h18v14H3zm3 3 4 4-4 4 1.5 1.5 5.5-5.5-5.5-5.5zM13 15v2h5v-2z"/></svg>
 <span class="font-mono text-[10px] tracking-tight">Skills</span>
 </a>
 <a class="flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] py-1 px-2.5 transition-colors" href="#education">
-<span class="material-symbols-outlined text-[20px]">school</span>
+<svg class="local-icon text-[20px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 3 1 9l11 6 9-5v6h2V9zm-7 11v4c4 4 10 4 14 0v-4l-7 4z"/></svg>
 <span class="font-mono text-[10px] tracking-tight">Timeline</span>
 </a>
 <a class="flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] py-1 px-2.5 transition-colors" href="#certifications">
-<span class="material-symbols-outlined text-[20px]">verified</span>
+<svg class="local-icon text-[20px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2l3 2 3.5.5 1.5 3 2 3-1 3.5-.5 3.5-3 1.5-3 2-3.5-1-3.5-.5-1.5-3-2-3 1-3.5.5-3.5 3-1.5z M8 12l3 3 5-6-1.4-1.2-3.8 4.6-1.5-1.8z"/></svg>
 <span class="font-mono text-[10px] tracking-tight">Certs</span>
 </a>
 <a class="flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] py-1 px-2.5 transition-colors" href="#contact">
-<span class="material-symbols-outlined text-[20px]">mail</span>
+<svg class="local-icon text-[20px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 5h18v14H3zm2 2v1l7 5 7-5V7l-7 5z"/></svg>
 <span class="font-mono text-[10px] tracking-tight">Contact</span>
 </a>
 </div>
@@ -784,6 +789,6 @@
        CLIENT LOGIC & THEME SWITCHER
        ===================================================================== -->
 
-<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/three@0.125.2/build/three.min.js" onload="if(window.initializePortfolioCube) window.initializePortfolioCube()"></script>
 
-<div id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden class="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6"><button type="button" aria-label="Close certificate" class="absolute inset-0 w-full h-full bg-[var(--bg-primary)]/85 backdrop-blur-md" data-cert-close tabindex="-1"></button><div class="theme-card relative rounded-2xl w-full max-w-5xl h-[85dvh] sm:h-[88vh] flex flex-col overflow-hidden"><header class="flex items-center justify-between gap-3 border-b border-[var(--border-color)] p-4"><div class="min-w-0 flex-1"><div id="cert-modal-org" class="font-mono text-[11px] text-[var(--text-muted)]"></div><h2 id="cert-modal-title" class="font-display font-semibold text-sm text-[var(--text-primary)] truncate"></h2></div><div class="flex items-center gap-1 shrink-0"><button type="button" aria-label="Close certificate" data-cert-close class="w-10 h-10 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-secondary)]"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">close</span></button></div></header><iframe id="cert-frame" title="Certificate preview" loading="lazy" class="flex-1 w-full bg-[var(--bg-secondary)]"></iframe><p class="px-4 py-2 text-xs text-[var(--text-secondary)]">If the preview does not load on your device, try a browser with built-in PDF preview support.</p></div></div></body></html>
+<div id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden class="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6"><button type="button" aria-label="Close certificate" class="absolute inset-0 w-full h-full bg-[var(--bg-primary)]/85 backdrop-blur-md" data-cert-close tabindex="-1"></button><div class="theme-card relative rounded-2xl w-full max-w-5xl h-[85dvh] sm:h-[88vh] flex flex-col overflow-hidden"><header class="flex items-center justify-between gap-3 border-b border-[var(--border-color)] p-4"><div class="min-w-0 flex-1"><div id="cert-modal-org" class="font-mono text-[11px] text-[var(--text-muted)]"></div><h2 id="cert-modal-title" class="font-display font-semibold text-sm text-[var(--text-primary)] truncate"></h2></div><div class="flex items-center gap-1 shrink-0"><button type="button" aria-label="Close certificate" data-cert-close class="w-10 h-10 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-secondary)]"><svg class="local-icon text-[22px]" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M6 4.6 12 10.6l6-6L19.4 6 13.4 12l6 6-1.4 1.4-6-6-6 6L4.6 18l6-6-6-6z"/></svg></button></div></header><iframe id="cert-frame" title="Certificate preview" loading="lazy" class="flex-1 w-full bg-[var(--bg-secondary)]"></iframe><p class="px-4 py-2 text-xs text-[var(--text-secondary)]"><a id="cert-open" href="#" target="_blank" rel="noopener">Open PDF in a new tab</a> if the preview is unavailable.</p></div></div></body></html>
