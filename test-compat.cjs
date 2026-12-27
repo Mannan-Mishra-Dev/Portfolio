@@ -9,7 +9,7 @@ const css = fs.readFileSync('utilities.css', 'utf8');
 for (const match of html.matchAll(/(?:src|href|data-cert-src)="([^"]+)"/g)) {
   const path = match[1];
   if (/^(?:https?:|mailto:|tel:|#|about:)/i.test(path)) continue;
-  assert(fs.existsSync(path), 'Missing local asset: ' + path);
+  assert(fs.existsSync(path.split(/[?#]/)[0]), 'Missing local asset: ' + path);
 }
 assert(!html.includes('cdn.tailwindcss.com'));
 assert(!html.includes('fonts.googleapis.com'));
